@@ -1,0 +1,157 @@
+/* Header */
+.header-container {
+    position: relative;
+    margin-bottom: 3rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    background: linear-gradient(45deg, var(--primary-dark) 0%, var(--primary) 100%);
+    padding: 2.5rem;
+}
+
+.header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTI4MCAxNDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgZmlsbD0iI2ZmZmZmZiI+PHBhdGggZD0iTTAgMTQwaDEyODBDNTcyLjIgMTQwIDAsIDAgMCAweiIvPjwvZz48L3N2Zz4=');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.app-title {
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.5px;
+}
+
+.app-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+}
+
+/* Accuracy Badge */
+.accuracy-badge {
+    background-color: var(--success);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-full);
+    padding: 0.5rem 1.25rem;
+    box-shadow: var(--shadow-md);
+}
+
+/* Input Groups */
+.input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+/* List Groups */
+.list-group {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.list-group-item {
+    padding: 1rem 1.25rem;
+    border: none;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* Prediction Results */
+.prediction-result {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--success);
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+}
+
+.prediction-result::before {
+    content: '•';
+    display: inline-block;
+    margin-right: 0.5rem;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* Species Guide */
+.iris-species-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+}
+
+.species-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: rgba(99, 102, 241, 0.05);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.species-item:hover {
+    background-color: rgba(99, 102, 241, 0.1);
+}
+
+.species-color {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    margin-right: 0.75rem;
+}
+
+.species-setosa .species-color {
+    background-color: var(--success);
+}
+
+.species-versicolor .species-color {
+    background-color: var(--primary);
+}
+
+.species-virginica .species-color {
+    background-color: var(--accent);
+}
+
+.species-name {
+    font-weight: 600;
+}
+
+.species-desc {
+    color: var(--gray-500);
+    font-size: 0.875rem;
+    margin-left: 1.75rem;
+}
+
+/* Measurement Text */
+.measurement-text {
+    color: var(--gray-500);
+    font-size: 0.825rem;
+    font-family: monospace;
+    background-color: rgba(0, 0, 0, 0.03);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+/* Time Badge */
+.time-badge {
+    background-color: var(--primary);
+} 

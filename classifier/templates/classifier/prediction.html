@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Flower Classifier | KNN Model</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'classifier/css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'classifier/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'classifier/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'classifier/css/animations.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header-container animate__animated animate__fadeIn">
+            <div class="header-bg"></div>
+            <div class="header-content text-center">
+                <h1 class="app-title">Iris Flower Classifier</h1>
+                <p class="app-subtitle">Powered by K-Nearest Neighbors Machine Learning</p>
+                <div class="d-inline-block">
+                    <span class="badge bg-success accuracy-badge">
+                        <i class="fas fa-chart-line me-1"></i> Model Accuracy: {{ accuracy }}%
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center slide-up">
+            <div class="col-lg-10">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card animate__animated animate__fadeInLeft animate__delay-1s">
+                            <div class="card-header">
+                                <h5><i class="fas fa-ruler"></i> Measurement Input</h5>
+                            </div>
+                            <div class="card-body">
+                                <form method="post">
+                                    {% csrf_token %}
+                                    
+                                    <div class="input-group">
+                                        <label for="{{ form.sepal_length.id_for_label }}" class="form-label">{{ form.sepal_length.label }}</label>
+                                        {{ form.sepal_length|safe }}
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="{{ form.sepal_width.id_for_label }}" class="form-label">{{ form.sepal_width.label }}</label>
+                                        {{ form.sepal_width|safe }}
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="{{ form.petal_length.id_for_label }}" class="form-label">{{ form.petal_length.label }}</label>
+                                        {{ form.petal_length|safe }}
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="{{ form.petal_width.id_for_label }}" class="form-label">{{ form.petal_width.label }}</label>
+                                        {{ form.petal_width|safe }}
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-magic me-2"></i> Predict Iris Species
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card animate__animated animate__fadeInRight animate__delay-1s">
+                            <div class="card-header">
+                                <h5><i class="fas fa-history"></i> Recent Predictions</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if predictions %}
+                                    <ul class="list-group">
+                                        {% for pred in predictions %}
+                                            <li class="list-group-item d-flex flex-column">
+                                                <div class="d-flex justify-content-between w-100">
+                                                    <span class="measurement-text">
+                                                        [{{ pred.sepal_length }}, {{ pred.sepal_width }}, 
+                                                        {{ pred.petal_length }}, {{ pred.petal_width }}]
+                                                    </span>
+                                                    <span class="badge time-badge rounded-pill">{{ pred.created_at|date:"H:i" }}</span>
+                                                </div>
+                                                <div class="prediction-result">{{ pred.prediction }}</div>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <div class="text-center py-4">
+                                        <div style="color: var(--gray-400);">
+                                            <i class="fas fa-leaf fa-3x mb-3"></i>
+                                            <p>No predictions yet</p>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4 animate__animated animate__fadeInUp animate__delay-2s">
+                            <div class="card-header">
+                                <h5><i class="fas fa-seedling"></i> Iris Species Guide</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="iris-species-guide">
+                                    <div class="species-item species-setosa">
+                                        <div class="species-color"></div>
+                                        <div>
+                                            <div class="species-name">Iris Setosa</div>
+                                            <div class="species-desc">Small flowers with short petals and round features</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="species-item species-versicolor">
+                                        <div class="species-color"></div>
+                                        <div>
+                                            <div class="species-name">Iris Versicolor</div>
+                                            <div class="species-desc">Medium-sized flowers with moderate petals</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="species-item species-virginica">
+                                        <div class="species-color"></div>
+                                        <div>
+                                            <div class="species-name">Iris Virginica</div>
+                                            <div class="species-desc">Large flowers with elongated petals</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Iris Flower Classifier | K-Nearest Neighbors Algorithm | Accuracy: {{ accuracy }}%</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add animation classes on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation for cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('fade-in');
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html> 

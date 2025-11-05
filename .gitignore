@@ -1,0 +1,45 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.venv/
+ENV/
+env/
+
+# IDE/project settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Django
+*.log
+staticfiles/
+media/
+
+# Local SQLite database
+*.sqlite3
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Coverage/pytest
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache/
+.pytest_cache/
+
+# Node (if any frontend assets)
+node_modules/
+
+# Misc
+*.bak
+*.swp
+*.swo
